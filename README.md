@@ -74,7 +74,7 @@ Each C game supports `--demo` (deterministic transcript) and an interactive mode
 
 ```sh
 nix build .#c-games        # all 20 binaries in ./result/bin
-nix run .#c-nim            # build and run one C game
+nix run .#c-09-nim         # build and run one C game
 nix flake check            # build C games + evaluate every Nix game demo
 ```
 
