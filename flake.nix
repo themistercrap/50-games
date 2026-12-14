@@ -38,7 +38,11 @@
         nix-games = pkgs.runCommand "check-nix-games" {
           nativeBuildInputs = [ pkgs.nix ];
         } ''
-          nix-instantiate --eval --strict --json ${./nix/check.nix} > $out
+          export HOME=$TMPDIR
+          export NIX_STATE_DIR=$TMPDIR/nix-state
+          export NIX_LOG_DIR=$TMPDIR/nix-log
+          mkdir -p "$NIX_STATE_DIR" "$NIX_LOG_DIR"
+          nix-instantiate --eval --strict --json ${./nix}/check.nix > $out
         '';
       });
 
@@ -48,6 +52,7 @@
           (n: _: nixpkgs.lib.nameValuePair "c-${n}" {
             type = "app";
             program = "${c}/bin/${n}";
+            meta.description = "Play the C game ${n}";
           })
           (nixpkgs.lib.genAttrs cGameNames (_: null)));
     };
